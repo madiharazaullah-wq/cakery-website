@@ -1,0 +1,344 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakery — Place Order</title>
+    <link rel="stylesheet" href="project2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Professional Summary styling yahan add kar raha hoon taake foran apply ho */
+        .order-summary-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #eee;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        .summary-item-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #ff8c00;
+        }
+/* 1. Resetting Button States */
+#placeOrderBtn, 
+.form-btn, 
+button[type="submit"],
+#clearFormBtn {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 999; /* Taake kisi overlay ke niche na aaye */
+    transition: all 0.2s ease-in-out;
+}
+
+/* 2. Place Order Button (Orange) */
+/* Aapke screenshot mein button ka color orange hai, isay click-friendly banate hain */
+.form-btn, #placeOrderBtn {
+    background-color: #E96C28 !important; /* Base Orange */
+    color: white !important;
+    border: none !important;
+    padding: 12px 25px !important;
+    border-radius: 8px !important;
+    font-weight: bold !important;
+    display: inline-block;
+}
+
+/* Hover Effect: Mouse le jane par thoda dark ho */
+.form-btn:hover, #placeOrderBtn:hover {
+    background-color: #d15a1f !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Active Effect: Click karne par button daba hua mehsoos ho */
+.form-btn:active, #placeOrderBtn:active {
+    transform: scale(0.95);
+    background-color: #b9501a !important;
+}
+
+/* 3. Clear Form Button (White/Bordered) */
+#clearFormBtn, button[data-type="bordered-btn"] {
+    background-color: transparent !important;
+    border: 2px solid #E96C28 !important;
+    color: #E96C28 !important;
+}
+
+#clearFormBtn:hover {
+    background-color: #E96C28 !important;
+    color: white !important;
+}
+
+/* 4. Agar button 'disabled' dikh raha hai to usay force enable karein */
+button:disabled {
+    cursor: not-allowed !important;
+    opacity: 0.6;
+}
+    </style>
+</head>
+<body>
+    <div id="orderSuccessModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:white; padding:40px; border-radius:20px; text-align:center; max-width:400px; width:90%;">
+            <div style="font-size:70px; margin-bottom:10px;">🎉</div>
+            <h2 style="color:#333; margin-bottom:10px;">Order Placed!</h2>
+            <p id="successMsg" style="color:#666; margin-bottom:25px; line-height:1.6;"></p>
+            <button onclick="closeSuccessModal()" style="background:#ff8c00; color:white; border:none; padding:12px 35px; border-radius:8px; cursor:pointer; font-weight:bold; font-size:16px;">Back to Menu</button>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar container">
+            <div class="logo">
+                <a href="index.html" class="logo-txt">Cake<span>ry.</span></a>
+            </div>
+            <ul class="navlist" id="navlist">
+                <li><a href="project2.html" class="navlinks">Home</a></li>
+                <li><a href="about.html" class="navlinks">About</a></li>
+                <li><a href="menu.html" class="navlinks">Menu</a></li>
+                <li><a href="order.html" class="navlinks active">Order</a></li>
+                <li><a href="contact.html" class="navlinks">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" class="icons-link"><i class="fa-solid fa-user"></i></a>
+                <button id="cartBtn" class="icons-link cart-btn"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <div class="burger"></div>
+                <div class="burger"></div>
+                <div class="burger"></div>
+            </button>
+        </nav>
+    </header>
+
+    <section class="Other-section container">
+        <div class="column-container">
+            <h2>Place Your Order</h2>
+            
+            <div class="order-summary-box">
+                <h3 style="margin-bottom:15px; border-bottom: 2px solid #ff8c00; display:inline-block;">Order Summary</h3>
+                <div id="summaryItems">
+                    </div>
+                <div class="summary-total">
+                    <span>Total Payable:</span>
+                    <span id="auto-total-amount">PKR 0</span>
+                </div>
+            </div>
+
+            <p data-type="centered-txt">Minimum order value for delivery is 500.</p>
+
+            
+                <form class="order-form" id="orderForm" onsubmit="handlePlaceOrder(event)">
+                    <div class="form-row">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+92-3XX-XXXXXXX" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Delivery Address</label>
+                        <input type="text" id="address" placeholder="House/Flat No., Street, City" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Message on Cake (Optional)</label>
+                        <input type="text" id="customText" placeholder="Happy Birthday, etc.">
+                    </div>
+                
+                    <div class="form-actions">
+                        <button type="submit" class="form-btn" style="background: #ff8c00; color: white; font-weight:bold; cursor:pointer;">
+                            Place Order Now
+                        </button>
+                        <button type="reset" id="clearFormBtn" class="form-btn">Clear Form</button>
+                    </div>
+                </form>
+                <!-- <div class="form-actions">
+                    <button type="button" class="form-btn" onclick="handlePlaceOrder()" style="background:#ff8c00; color:white; font-weight:bold;">
+                        Place Order Now
+                    </button>
+                    <button type="reset" id="clearFormBtn" class="form-btn" data-type="bordered-btn">Clear Form</button>
+                </div> -->
+                
+            <!-- </form>
+        </div>
+    </section>
+
+    <script src="project2.js"></script>
+</body>
+</html> --> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakery — Place Order</title>
+    <link rel="stylesheet" href="project2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        .order-summary-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #eee;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        .summary-item-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #ff8c00;
+        }
+
+        /* BUTTON STYLES (Cleaned) */
+        .form-btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            display: inline-block;
+        }
+
+        /* Place Order Button - Default Orange */
+        #placeOrderBtn {
+            background-color: #ff8c00;
+            color: white;
+        }
+
+        #placeOrderBtn:hover:not(:disabled) {
+            background-color: #e67e00;
+            transform: translateY(-2px);
+        }
+
+        /* Disabled State - Jab order 500 se kam ho */
+        #placeOrderBtn:disabled {
+            background-color: #ccc !important;
+            color: #666 !important;
+            cursor: not-allowed !important;
+            opacity: 0.7;
+            transform: none !important;
+        }
+
+        /* Clear Form Button */
+        #clearFormBtn {
+            background-color: transparent;
+            border: 2px solid #ff8c00;
+            color: #ff8c00;
+        }
+
+        #clearFormBtn:hover:not(:disabled) {
+            background-color: #ff8c00;
+            color: white;
+        }
+
+        #clearFormBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(100%);
+        }
+    </style>
+</head>
+<body>
+    <div id="orderSuccessModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:white; padding:40px; border-radius:20px; text-align:center; max-width:400px; width:90%;">
+            <div style="font-size:70px; margin-bottom:10px;">🎉</div>
+            <h2 style="color:#333; margin-bottom:10px;">Order Placed!</h2>
+            <p id="successMsg" style="color:#666; margin-bottom:25px; line-height:1.6;"></p>
+            <button onclick="closeSuccessModal()" class="form-btn" style="background:#ff8c00; color:white;">Back to Menu</button>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar container">
+            <div class="logo">
+                <a href="index.html" class="logo-txt">Cake<span>ry.</span></a>
+            </div>
+            <ul class="navlist" id="navlist">
+                <li><a href="project2.html" class="navlinks">Home</a></li>
+                <li><a href="about.html" class="navlinks">About</a></li>
+                <li><a href="menu.html" class="navlinks">Menu</a></li>
+                <li><a href="order.html" class="navlinks active">Order</a></li>
+                <li><a href="contact.html" class="navlinks">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" class="icons-link"><i class="fa-solid fa-user"></i></a>
+                <button id="cartBtn" class="icons-link cart-btn"><i class="fa-solid fa-cart-shopping"></i></button>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <div class="burger"></div>
+                <div class="burger"></div>
+                <div class="burger"></div>
+            </button>
+        </nav>
+    </header>
+
+    <section class="Other-section container">
+        <div class="column-container">
+            <h2>Place Your Order</h2>
+            
+            <div class="order-summary-box">
+                <h3 style="margin-bottom:15px; border-bottom: 2px solid #ff8c00; display:inline-block;">Order Summary</h3>
+                <div id="summaryItems"></div>
+                <div class="summary-total">
+                    <span>Total Payable:</span>
+                    <span id="auto-total-amount">PKR 0</span>
+                </div>
+            </div>
+
+            <p style="text-align:center; margin-bottom:20px; color:#666;">Minimum order value for delivery is 500.</p>
+
+            <form class="order-form" id="orderForm" onsubmit="handlePlaceOrder(event)">
+                <div class="form-row">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-row">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+92-3XX-XXXXXXX" required>
+                </div>
+                <div class="form-row">
+                    <label>Delivery Address</label>
+                    <input type="text" id="address" placeholder="House/Flat No., Street, City" required>
+                </div>
+                <div class="form-row">
+                    <label>Message on Cake (Optional)</label>
+                    <input type="text" id="customText" placeholder="Happy Birthday, etc.">
+                </div>
+            
+                <div class="form-actions" style="display:flex; gap:15px; margin-top:20px;">
+                    <button type="submit" id="placeOrderBtn" class="form-btn">
+                        Place Order Now
+                    </button>
+                    <button type="reset" id="clearFormBtn" class="form-btn">
+                        Clear Form
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script src="project2.js"></script>
+</body>
+</html>

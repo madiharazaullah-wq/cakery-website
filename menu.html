@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakery — Menu</title>
+    <link rel="stylesheet" href="project2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header>
+        <nav class="navbar container">
+            <div class="logo">
+                <a href="index.html" class="logo-txt">Cake<span>ry.</span></a>
+            </div>
+            <ul class="navlist" id="navlist">
+                <li><a href="project2.html" class="navlinks">Home</a></li>
+                <li><a href="about.html" class="navlinks">About</a></li>
+                <li><a href="menu.html" class="navlinks active">Menu</a></li>
+                <li><a href="custom_cake.html" class="navlinks">Custom Cakes</a></li>
+                <li><a href="contact.html" class="navlinks">Contact</a></li>
+                <li><a href="order.html" class="navlinks">Order</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="#" class="icons-link"><i class="fa-solid fa-user"></i></a>
+                <button id="cartBtn" class="icons-link cart-btn"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count" id="cartCount">0</span></button>
+            </div>
+
+            <button class="hamburger" id="hamburger">
+                <div class="burger"></div>
+                <div class="burger"></div>
+                <div class="burger"></div>
+            </button>
+        </nav>
+    </header>
+
+    <section class="Other-section container" id="menu">
+        <div class="column-container">
+            <h2>Our Featured Food</h2>
+            <div class="search-bar">
+                <input type="text" id="menuSearch" placeholder="Search for cakes, muffins, brownies..." onkeyup="filterMenuItems()">
+                <div class="search-icon-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+
+            <p data-type="centered-txt">Choose from our delicious varieties — click on an item for details or "Add to Cart" to order quickly.</p>
+
+            <div class="card-container" id="menuItems">
+
+                <div class="card" data-type="item" data-name="Birthday Cake" data-price="2500" data-description="A classic sponge cake, layered with creamy vanilla frosting and topped with fresh, vibrant strawberries. The perfect treat for any special day.">
+                    <div class="image-part">
+                        <img src="C:\Users\JK Laptop\Downloads\birthday cake.jpg" alt="Birthday Cake" />
+                    </div>
+                    <div class="detail">
+                        <h4>2500</h4>
+                        <h4>Birthday Cake</h4>
+                        <div class="card-actions">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <input class="qty-input" type="number" min="1" value="1" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-type="item" data-name="Muffins" data-price="1400" data-description="Soft, moist blueberry muffins with a delightful crumb topping. Ideal for a quick breakfast or coffee break.">
+                    <div class="image-part">
+                        <img src="C:\Users\JK Laptop\Downloads\muffins.jpg" alt="Muffins" />
+                    </div>
+                    <div class="detail">
+                        <h4>1400</h4>
+                        <h4>Muffins</h4>
+                        <div class="card-actions">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <input class="qty-input" type="number" min="1" value="1" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-type="item" data-name="Waffles" data-price="2100" data-description="Crispy on the outside, fluffy on the inside. Served hot with maple syrup and a dusting of powdered sugar.">
+                    <div class="image-part">
+                        <img src="C:\Users\JK Laptop\Downloads\waffles.jpg" alt="Waffles" />
+                    </div>
+                    <div class="detail">
+                        <h4>2100</h4>
+                        <h4>Waffles</h4>
+                        <div class="card-actions">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <input class="qty-input" type="number" min="1" value="1" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-type="item" data-name="Pancake" data-price="1600" data-description="A stack of golden brown pancakes drizzled with honey butter and fresh fruit slices.">
+                    <div class="image-part">
+                        <img src="C:\Users\JK Laptop\Downloads\pancake.jpg" alt="Pancake" />
+                    </div>
+                    <div class="detail">
+                        <h4>1600</h4>
+                        <h4>Pancake</h4>
+                        <div class="card-actions">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <input class="qty-input" type="number" min="1" value="1" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-type="item" data-name="Donut" data-price="300" data-description="Soft, glazed donut, freshly baked every morning. Simple and delicious.">
+                    <div class="image-part">
+                        <img src="C:\Users\JK Laptop\Downloads\donut.jpg" alt="Donut" />
+                    </div>
+                    <div class="detail">
+                        <h4>300</h4>
+                        <h4>Donut</h4>
+                        <div class="card-actions">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <input class="qty-input" type="number" min="1" value="1" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-type="item" data-name="Cupcakes" data-price="300" data-description="Vanilla bean cupcake topped with vibrant pink swirl frosting. A perfect individual dessert.">
+                    <div class="image-part">
+                        <img src="C:\Users\JK Laptop\Downloads\cupcake.jpg" alt="Cupcakes" />
+                    </div>
+                    <div class="detail">
+                        <h4>300</h4>
+                        <h4>Cupcakes</h4>
+                        <div class="card-actions">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <input class="qty-input" type="number" min="1" value="1" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-type="item" data-name="Brownies" data-price="600" data-description="Fudgy chocolate brownies with a crackly top, rich and satisfying.">
+                    <div class="image-part">
+                        <img src="https://sugarspunrun.com/wp-content/uploads/2019/08/Homemade-Brownies-Recipe-1-of-1.jpg" alt="Brownies" />
+                    </div>
+                    <div class="detail">
+                        <h4>600</h4>
+                        <h4>Brownies</h4>
+                        <div class="card-actions">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <input class="qty-input" type="number" min="1" value="1" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-type="item" data-name="Raspberry cake" data-price="3500" data-description="Light almond cake layered with fresh raspberry jam and white chocolate mousse.">
+                    <div class="image-part">
+                        <img src="C:\Users\JK Laptop\Downloads\raspberry cake.jpg" alt="Raspberry cake" />
+                    </div>
+                    <div class="detail">
+                        <h4>3500</h4>
+                        <h4>Raspberry cake</h4>
+                        <div class="card-actions">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <input class="qty-input" type="number" min="1" value="1" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-type="item" data-name="Croissant" data-price="1900" data-description="Flaky, buttery croissant, perfect with a coffee.">
+                    <div class="image-part">
+                        <img src="https://baranbakery.com/wp-content/uploads/2024/07/Croissants-20-7-500x500.jpg" alt="Croissant" />
+                    </div>
+                    <div class="detail">
+                        <h4>1900</h4>
+                        <h4>Croissant</h4>
+                        <div class="card-actions">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <input class="qty-input" type="number" min="1" value="1" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-type="item" data-name="Sandwich" data-price="1100" data-description="Savory turkey and cheese sandwich on freshly baked sourdough bread.">
+                    <div class="image-part">
+                        <img src="https://www.nestlegoodnes.com/ph/sites/default/files/styles/1_1_768px_width/public/srh_recipes/91afe3a3615aaa162847dc3fdcdda2da.jpg.webp" alt="Sandwich" />
+                    </div>
+                    <div class="detail">
+                        <h4>1100</h4>
+                        <h4>Sandwich</h4>
+                        <div class="card-actions">
+                            <button class="add-to-cart">Add to Cart</button>
+                            <input class="qty-input" type="number" min="1" value="1" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+            <div id="cartDrawer" class="cart-drawer">
+                <div class="cart-header">
+                    <h3>Cart</h3>
+                    <button id="closeCart" class="close-cart-btn" onclick="toggleCart()">&times;</button>
+                </div>
+                <div id="cartItemsList">
+                    </div>
+                <div class="cart-footer">
+                    </div>
+            </div>
+    </section>
+
+    
+    <div id="cartDrawer" class="cart-drawer"></div>
+    <div id="cartNotification" class="cart-notification"></div>
+
+    <div id="productModal" class="product-modal">
+        <div class="modal-content">
+            <button class="close-modal-btn">×</button>
+            <div class="modal-body">
+                <div class="modal-image-container">
+                    <img id="modalImage" src="" alt="Product Image">
+                </div>
+                <div class="modal-details">
+                    <h3 id="modalName">Product Name</h3>
+                    <p id="modalPrice" class="modal-price"></p>
+                    <p id="modalDescription" class="modal-description">Detailed description goes here...</p>
+                    
+                    <div class="modal-actions">
+                        <button class="add-to-cart-modal">Add to Cart</button>
+                        <input class="qty-input" type="number" min="1" value="1" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="project2.js"></script>  
+    <script>
+        // CRITICAL FIX: (If needed)
+        const contactMapIframe = document.querySelector('.Other-section iframe');
+        if (contactMapIframe) {
+            contactMapIframe.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3405.698380848037!2d73.136511!3d31.428751!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3922687c2b5d4f3b%3A0x6b8f3a3a4c5a9b8e!2sFaisalabad%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2sus!4v1678886400000!5m2!1sen!2sus";
+        }
+    </script>
+
+</body>
+</html>

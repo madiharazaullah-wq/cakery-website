@@ -1,0 +1,318 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakery — Customize Your Cake</title>
+    <link rel="stylesheet" href="project2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Temporarily adding basic form styling here. Aap isko project2.css mein shift kar sakte hain. */
+        .custom-form-container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .custom-form-container h2 {
+            text-align: center;
+            color: #d2691e;
+            /* Brownish color for elegance */
+            margin-bottom: 25px;
+            font-size: 2.2em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="tel"],
+        .form-group input[type="number"],
+        .form-group input[type="date"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            /* Padding doesn't increase width */
+            font-size: 1em;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #ff8c00;
+            /* Darker orange for button */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #e57e00;
+        }
+    </style>
+</head>
+<div id="customSuccessModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center;">
+    <div style="background:white; padding:40px; border-radius:20px; text-align:center; max-width:450px; width:90%; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+        <div style="font-size:70px; margin-bottom:10px;">🎂</div>
+        <h2 style="color:#ff8c00; margin-bottom:15px; font-family: sans-serif;">Request Received!</h2>
+        <p id="customMsg" style="color:#444; font-size:16px; line-height:1.6; margin-bottom:25px; font-family: sans-serif;"></p>
+        <button onclick="closeCustomModal()" style="background:#ff8c00; color:white; border:none; padding:12px 30px; border-radius:8px; cursor:pointer; font-weight:bold; width:100%; font-size: 1.1em;">Done</button>
+    </div> 
+</div>
+<body>
+    <header>
+        <nav class="navbar container">
+            <div class="logo">
+                <a href="index.html" class="logo-txt">Cake<span>ry.</span></a>
+            </div>
+            <ul class="navlist" id="navlist">
+                <li><a href="project2.html" class="navlinks">Home</a></li>
+                <li><a href="about.html" class="navlinks">About</a></li>
+                <li><a href="menu.html" class="navlinks">Menu</a></li>
+                <li><a href="custom_cake.html" class="navlinks active">Custom Cakes</a></li>
+                <li><a href="contact.html" class="navlinks">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="#" class="icons-link"><i class="fa-solid fa-user"></i></a>
+                <button id="cartBtn" class="icons-link cart-btn"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count" id="cartCount">0</span></button>
+            </div>
+
+            <button class="hamburger" id="hamburger">
+                <div class="burger"></div>
+                <div class="burger"></div>
+                <div class="burger"></div>
+            </button>
+        </nav>
+    </header>
+
+    <section class="Other-section container" id="custom-cake">
+        <div class="custom-form-container">
+            <h2>🎂 Create your own custom cake design</h2>
+            <p data-type="centered-txt" style="text-align: center; margin-bottom: 30px;">Fill in the details according to your preference and we will make the perfect cake for you.</p>
+
+            <form action="/submit-custom-order" method="POST" enctype="multipart/form-data" id="customCakeForm">
+                <div class="form-group">
+                    <label for="fullName">Your Name:</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Delivery Address:</label>
+                    <textarea id="address" name="address" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="flavour">Cake Flavour:</label>
+                    <select id="flavour" name="flavour" required>
+                        <option value="">-- Select the Flavour --</option>
+                        <option value="Vanilla">Vanilla</option>
+                        <option value="Chocolate">Chocolate</option>
+                        <option value="Red Velvet">Red Velvet</option>
+                        <option value="Butterscotch">Butterscotch</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Cake Weight (kg):</label>
+                    <select id="weight" name="weight" required>
+                        <option value="">--  Select the Weight  --</option>
+                        <option value="0.5">0.5 kg</option>
+                        <option value="1">1 kg</option>
+                        <option value="1.5">1.5 kg</option>
+                        <option value="2">2 kg</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="shape">Cake Shape:</label>
+                    <select id="shape" name="shape" required>
+                        <option value="">-- Select the Shape  --</option>
+                        <option value="Round">Round</option>
+                        <option value="Square">Square</option>
+                        <option value="Heart">Heart</option>
+                        <option value="Novelty">Novelty/Custom</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="designImage"> Upload the Design Picture (Optional):</label>
+                    <input type="file" id="designImage" name="designImage" accept="image/*">
+                    <span id="fileStatusDisplay" style="display: block; margin-top: 5px; font-size: 0.9em; color: #666;"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryDate">Preferred Delivery Date:</label>
+                    <input type="date" id="deliveryDate" name="deliveryDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="instructions">Special Instructions (Theme, Text on Cake, Allergies, etc.):</label>
+                    <textarea id="instructions" name="instructions" placeholder="Write your requirements"></textarea>
+                </div>
+
+                <p style="text-align: center; color: #555; margin-top: 10px;">*Price starts from 2000. Final price depend on complexity.</p>
+
+                <button type="submit" class="submit-btn">SUBMIT ORDER & GET QUOTE</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="project2.js"></script>
+</body>
+
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakery — Customize Your Cake</title>
+    <link rel="stylesheet" href="project2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .custom-form-container { max-width: 700px; margin: 50px auto; padding: 30px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); border-radius: 10px; background: #fff; }
+        .custom-form-container h2 { text-align: center; color: #d2691e; margin-bottom: 25px; font-size: 2.2em; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #333; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 1em; }
+        .submit-btn { display: block; width: 100%; padding: 15px; background-color: #ff8c00; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1.2em; font-weight: bold; transition: 0.3s; }
+        .submit-btn:hover { background-color: #e57e00; }
+        
+        /* Modal Styles */
+        .order-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center; }
+        .modal-content { background:white; padding:40px; border-radius:20px; text-align:center; max-width:450px; width:90%; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    </style>
+</head>
+
+<body>
+    <!-- <header>
+        <nav class="navbar container">
+            <div class="logo"><a href="index.html" class="logo-txt">Cake<span>ry.</span></a></div>
+            <ul class="navlist" id="navlist">
+                <li><a href="project2.html" class="navlinks">Home</a></li>
+                <li><a href="about.html" class="navlinks">About</a></li>
+                <li><a href="menu.html" class="navlinks">Menu</a></li>
+                <li><a href="custom_cake.html" class="navlinks active">Custom Cakes</a></li>
+                <li><a href="contact.html" class="navlinks">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button id="cartBtn" class="icons-link cart-btn"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count" id="cartCount">0</span></button>
+            </div>
+        </nav>
+    </header> -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo-txt">Cakery<span>.</span></a>
+            
+            <ul class="navlist" id="navlist">
+                <li><a href="project2.html" class="navlinks">Home</a></li>
+                <li><a href="about.html" class="navlinks">About</a></li>
+                <li><a href="menu.html" class="navlinks">Menu</a></li>
+                <li><a href="custom_cake.html" class="navlinks">Custom Cake</a></li>
+            </ul>
+    
+            <div class="header-actions">
+                <div class="nav-icons">
+                    <button class="icons-link"><i class="fa-solid fa-user"></i></button>
+                    <button class="icons-link cart-btn" id="cartIcon">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+                
+                <button class="hamburger" id="hamburger">
+                    <div class="burger"></div>
+                    <div class="burger"></div>
+                    <div class="burger"></div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="Other-section container">
+        <div class="custom-form-container">
+            <h2>🎂 Create your own custom cake</h2>
+            <form id="customCakeForm">
+                <div class="form-group">
+                    <label for="fullName">Your Name:</label>
+                    <input type="text" id="fullName" name="fullName" pattern="[A-Za-z\s]+"  placeholder="Enter your  name"  required>
+                    <!-- <input type="text" id="fullName" required> -->
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phoneNumber" placeholder="+92-3XX-XXXXXXX" required>
+                    <!-- <input type="tel" id="phone" required> -->
+                </div>
+                <div class="form-group">
+                    <label for="address">Delivery Address:</label>
+                    <textarea id="address" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="weight">Cake Weight (kg):</label>
+                    <select id="weight" required>
+                        <option value="0.5">0.5 kg</option>
+                        <option value="1">1 kg</option>
+                        <option value="2">2 kg</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="shape">Cake Shape:</label>
+                    <select id="shape" required>
+                        <option value="Round">Round</option>
+                        <option value="Square">Square</option>
+                        <option value="Heart">Heart</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="designImage">Upload Design (Optional):</label>
+                    <input type="file" id="designImage" accept="image/*">
+                    <div id="fileStatusDisplay"></div> </div>
+                <button type="submit" class="submit-btn">SUBMIT ORDER & GET QUOTE</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="customSuccessModal" class="order-modal">
+        <div class="modal-content">
+            <div style="font-size:70px; margin-bottom:10px;">🎂</div>
+            <h2 style="color:#ff8c00; margin-bottom:15px;">Request Received!</h2>
+            <p id="customMsg" style="color:#444; font-size:16px; line-height:1.6; margin-bottom:25px;"></p>
+            <button onclick="closeCustomModal()" style="background:#ff8c00; color:white; border:none; padding:12px 30px; border-radius:8px; cursor:pointer; font-weight:bold; width:100%;">Done</button>
+        </div>
+    </div>
+
+    <script src="project2.js"></script>
+</body>
+</html>
